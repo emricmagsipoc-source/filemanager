@@ -1,0 +1,126 @@
+.vd-toast-container {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 380px;
+  width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.vd-toast {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: toastSlideIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vd-toast__icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.vd-toast--success .vd-toast__icon {
+  color: var(--color-success);
+}
+
+.vd-toast--error .vd-toast__icon {
+  color: var(--color-danger);
+}
+
+.vd-toast--warning .vd-toast__icon {
+  color: var(--color-warning);
+}
+
+.vd-toast--info .vd-toast__icon {
+  color: var(--color-info);
+}
+
+.vd-toast__message {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.vd-toast__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.vd-toast__close:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.vd-toast__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left;
+  animation: toastProgress linear forwards;
+}
+
+.vd-toast--success .vd-toast__progress {
+  background-color: var(--color-success);
+}
+
+.vd-toast--error .vd-toast__progress {
+  background-color: var(--color-danger);
+}
+
+.vd-toast--warning .vd-toast__progress {
+  background-color: var(--color-warning);
+}
+
+.vd-toast--info .vd-toast__progress {
+  background-color: var(--color-info);
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .vd-toast-container {
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}

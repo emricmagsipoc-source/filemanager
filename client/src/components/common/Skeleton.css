@@ -1,0 +1,169 @@
+.vd-skeleton-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.vd-skel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: #e6e4dc;
+}
+
+[data-theme='dark'] .vd-skel {
+  background-color: #1b2330;
+}
+
+.vd-skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: vdSkeletonShimmer 1.35s ease-in-out infinite;
+}
+
+[data-theme='dark'] .vd-skel::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes vdSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.vd-skel--circle {
+  border-radius: var(--radius-full);
+}
+
+.vd-skel--pill {
+  border-radius: var(--radius-full);
+}
+
+.vd-skel--btn {
+  height: 36px;
+  border-radius: var(--radius-md);
+}
+
+.vd-skel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.vd-skel-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vd-skel-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.vd-skel-kpi {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vd-skel-dash-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-4);
+}
+
+.vd-skel-toolbar {
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.vd-skel-file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.vd-skel-file-card {
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vd-skel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vd-skel-row:last-child {
+  border-bottom: none;
+}
+
+.vd-skel-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 1080px) {
+  .vd-skel-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vd-skel-dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .vd-skel-settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .vd-skel-kpi-grid,
+  .vd-skel-file-grid {
+    grid-template-columns: 1fr;
+  }
+}

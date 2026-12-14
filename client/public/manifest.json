@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "short_name": "DocuCore",
+  "name": "DocuCore File Manager",
+  "description": "Keep your files organized in a private, offline-ready workspace.",
+  "icons": [
+    {
+      "src": "pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "categories": ["productivity", "utilities"],
+  "lang": "en",
+  "theme_color": "#2563EB",
+  "background_color": "#F3F2EE"
+}
